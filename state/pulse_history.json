@@ -1256,6 +1256,8 @@
       "rep_id": "henry",
       "pulse_id": "2026-12-01-henry",
       "date": "2026-12-01",
+      "action": "sent",
+      "action_at": "2026-12-01",
       "draft_text": "Hey Noah!\n\nHope your system's still running well after your last visit. Let me know if you need anything from us at Livewire."
     },
     {
