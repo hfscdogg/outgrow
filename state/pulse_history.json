@@ -2,22 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "customer_id": "176704000318174054",
-      "rep_id": "henry",
-      "pulse_id": "2026-09-03-henry",
-      "date": "2026-09-03",
-      "action": "sent",
-      "action_at": "2026-09-03",
-      "draft_text": "Hey David! Hope your system's still running well. Let me know if you need anything from us at Livewire."
-    },
-    {
-      "customer_id": "176704000204998009",
-      "rep_id": "marshall",
-      "pulse_id": "2026-09-03-marshall",
-      "date": "2026-09-03",
-      "draft_text": "Hey Frank, your system still treating you well since we wrapped up in December? Happy to jump on a quick call if anything needs a look."
-    },
-    {
       "customer_id": "176704000171997001",
       "rep_id": "henry",
       "pulse_id": "2026-09-04-henry",
@@ -1285,6 +1269,27 @@
       "action": "sent",
       "action_at": "2026-12-02",
       "draft_text": "Hey Zack, this is [rep name] with Livewire. Wanted to check in and make sure your system is still running smooth since your last visit with us. Let me know if you need anything!"
+    },
+    {
+      "customer_id": "176704000185006164",
+      "rep_id": "henry",
+      "pulse_id": "2026-12-03-henry",
+      "date": "2026-12-03",
+      "draft_text": "Hey Max!\n\nHope your system's still running well after our last visit. Let me know if you need anything from us at Livewire."
+    },
+    {
+      "customer_id": "176704000204998009",
+      "rep_id": "marshall",
+      "pulse_id": "2026-12-03-marshall",
+      "date": "2026-12-03",
+      "draft_text": "Hey Frank, your system still treating you well since we wrapped up in December? Happy to jump on a call if anything needs a look."
+    },
+    {
+      "customer_id": "176704000092545595",
+      "rep_id": "zack",
+      "pulse_id": "2026-12-03-zack",
+      "date": "2026-12-03",
+      "draft_text": "Hey Stephen, this is [Name] with Livewire. Just wanted to check in and make sure your system is still running smooth since your last visit with us. Let me know if you need anything!"
     }
   ]
 }
