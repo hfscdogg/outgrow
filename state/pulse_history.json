@@ -2,22 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "customer_id": "176704000009409051",
-      "rep_id": "henry",
-      "pulse_id": "2026-09-08-henry",
-      "date": "2026-09-08",
-      "action": "sent",
-      "action_at": "2026-09-08",
-      "draft_text": "Hey Jory! Hope your system is still running well. Let me know if you need anything from us at Livewire."
-    },
-    {
-      "customer_id": "176704000282869034",
-      "rep_id": "marshall",
-      "pulse_id": "2026-09-08-marshall",
-      "date": "2026-09-08",
-      "draft_text": "Hey Bill, hope the system's been treating you well since your last install. Happy to help if anything ever comes up \u2014 let me know!"
-    },
-    {
       "customer_id": "176704000223513010",
       "rep_id": "henry",
       "pulse_id": "2026-09-09-henry",
@@ -1307,6 +1291,27 @@
       "pulse_id": "2026-12-07-zack",
       "date": "2026-12-07",
       "draft_text": "Hey Matt! Wanted to check in and make sure your system is still running smooth since we last talked. Let me know if you need anything!"
+    },
+    {
+      "customer_id": "176704000009409051",
+      "rep_id": "henry",
+      "pulse_id": "2026-12-08-henry",
+      "date": "2026-12-08",
+      "draft_text": "Hey Jory!\n\nHope your system's still running well after your last visit. Let me know if you need anything from us at Livewire."
+    },
+    {
+      "customer_id": "176704000282869034",
+      "rep_id": "marshall",
+      "pulse_id": "2026-12-08-marshall",
+      "date": "2026-12-08",
+      "draft_text": "Hey Bill, hope the system's still treating you well since we wrapped up in June. Happy to help if anything comes up \u2014 let me know!"
+    },
+    {
+      "customer_id": "176704000178503124",
+      "rep_id": "zack",
+      "pulse_id": "2026-12-08-zack",
+      "date": "2026-12-08",
+      "draft_text": "Hey Congetta! Wanted to check in and make sure your system is still running smooth since we last worked together. Let me know if you need anything!"
     }
   ]
 }
