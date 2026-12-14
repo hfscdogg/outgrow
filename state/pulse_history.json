@@ -1241,6 +1241,8 @@
       "rep_id": "zack",
       "pulse_id": "2026-12-07-zack",
       "date": "2026-12-07",
+      "action": "skipped",
+      "action_at": "2026-12-11",
       "draft_text": "Hey Matt! Wanted to check in and make sure your system is still running smooth since we last talked. Let me know if you need anything!"
     },
     {
@@ -1265,6 +1267,9 @@
       "rep_id": "zack",
       "pulse_id": "2026-12-08-zack",
       "date": "2026-12-08",
+      "action": "skipped",
+      "action_at": "2026-12-11",
+      "skip_reason": "client fired us",
       "draft_text": "Hey Congetta! Wanted to check in and make sure your system is still running smooth since we last worked together. Let me know if you need anything!"
     },
     {
@@ -1286,6 +1291,8 @@
       "rep_id": "zack",
       "pulse_id": "2026-12-09-zack",
       "date": "2026-12-09",
+      "action": "skipped",
+      "action_at": "2026-12-11",
       "draft_text": "Hey Stephen! Wanted to check in and make sure your system is still running smooth since your last purchase with us. Let me know if you need anything!"
     },
     {
@@ -1314,6 +1321,9 @@
       "rep_id": "henry",
       "pulse_id": "2026-12-11-henry",
       "date": "2026-12-11",
+      "action": "edited",
+      "action_at": "2026-12-11",
+      "edited_text": "Hey Rick!\r\n\r\nHope your system is still treating you well after your last visit. Let me\r\nknow if you need anything from us at Livewire.\r\n\r\n- Henry\r\n\r\n\r\n\r\nHENRY CLIFFORD | CEO\r\nOffice: 804-937-9001\r\nEmail: henry@getlivewire.com\r\n\r\nNEED SERVICE? BOOK ONLINE HERE! <https://www.getlivewire.com/bookings/>\r\nBOOK AN APPOINTMENT <https://calendar.app.google/ARAq8nqA3CNvQPhJ6> *WITH\r\nME*\r\n",
       "draft_text": "Hey Rick! Been too long! Hope your system is still treating you well after your last visit. Let me know if you need anything from us at Livewire."
     },
     {
@@ -1328,6 +1338,9 @@
       "rep_id": "zack",
       "pulse_id": "2026-12-11-zack",
       "date": "2026-12-11",
+      "action": "edited",
+      "action_at": "2026-12-11",
+      "edited_text": "Edit below to match what you actually sent the customer, then send.\r\n(This goes to the control mailbox to record your action \u2014 NOT to the\r\ncustomer.)\r\nSent to David and his wife:\r\nHope you both are having a great week. I just wanted to check in to see how\r\nthe system is functioning after Jim's visit this week. Let me know if there\r\nare still any open issues and I'm happy to help sort them out.",
       "draft_text": "Hey David! Wanted to check in and make sure your system is still running smooth since your last purchase with us. Let me know if you need anything!"
     },
     {
@@ -1335,6 +1348,9 @@
       "rep_id": "henry",
       "pulse_id": "2026-12-12-henry",
       "date": "2026-12-12",
+      "action": "edited",
+      "action_at": "2026-12-12",
+      "edited_text": "Hey Michael!\r\n\r\nHope your system is still treating you well after your last visit. Let me\r\nknow if you need anything from us at Livewire.\r\n\r\n- Henry\r\n\r\n\r\n\r\nHENRY CLIFFORD | CEO\r\nOffice: 804-937-9001\r\nEmail: henry@getlivewire.com\r\n\r\nNEED SERVICE? BOOK ONLINE HERE! <https://www.getlivewire.com/bookings/>\r\nBOOK AN APPOINTMENT <https://calendar.app.google/ARAq8nqA3CNvQPhJ6> *WITH\r\nME*\r\n",
       "draft_text": "Hey Michael! Been too long! Hope your system is still treating you well after your last visit. Let me know if you need anything from us at Livewire."
     },
     {
