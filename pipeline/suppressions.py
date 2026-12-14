@@ -59,6 +59,7 @@ class PulseEntry:
     # poller's BCC auto-log pass can classify sent-verbatim vs edited by
     # comparing the outbound body to the draft. Absent on pre-field entries.
     draft_text: str | None = None
+    receipt_hashes: tuple[str, ...] = ()
 
     def to_json(self) -> dict[str, str]:
         out: dict[str, str] = {
@@ -79,6 +80,8 @@ class PulseEntry:
             out["skip_reason"] = self.skip_reason
         if self.draft_text is not None:
             out["draft_text"] = self.draft_text
+        if self.receipt_hashes:
+            out["receipt_hashes"] = ",".join(self.receipt_hashes)
         return out
 
     @classmethod
@@ -93,6 +96,7 @@ class PulseEntry:
             action_at=date.fromisoformat(str(action_at_raw)) if action_at_raw else None,
             edited_text=str(raw["edited_text"]) if raw.get("edited_text") else None,
             skip_reason=str(raw["skip_reason"]) if raw.get("skip_reason") else None,
+            receipt_hashes=tuple(filter(None, raw.get("receipt_hashes", "").split(","))),
             draft_text=str(raw["draft_text"]) if raw.get("draft_text") else None,
         )
 
@@ -123,6 +127,7 @@ class PulseEntry:
             edited_text=edited_text,
             skip_reason=skip_reason,
             draft_text=self.draft_text,
+            receipt_hashes=self.receipt_hashes,
         )
 
 

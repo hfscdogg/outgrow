@@ -13,10 +13,12 @@ chain, sockets blocked at conftest in tests, dependencies injected.
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import os
 import sys
 from datetime import date
+from pathlib import Path
 
 from inbox.gmail import GmailCreds, LiveGmailClient
 from inbox.processor import format_result, run_inbox_poll
@@ -33,12 +35,21 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover
         default=None,
         help="Override Gmail label to poll (default: env OUTGROW_INBOX_LABEL or 'Outgrow').",
     )
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--defer", type=Path)
+    mode.add_argument("--ack", type=Path)
     args = parser.parse_args(argv)
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
     if os.environ.get("OUTGROW_PAUSED", "").lower() == "true":
         logger.info("OUTGROW_PAUSED=true — exiting before any work.")
+        return 0
+
+    if args.ack:
+        saved_client = LiveGmailClient(creds=GmailCreds.from_env())
+        for mid in json.loads(args.ack.read_text(encoding="utf-8")):
+            saved_client.mark_processed(mid)
         return 0
 
     secret_str = os.environ.get("OUTGROW_HMAC_SECRET")
@@ -58,6 +69,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover
     history = load_history()
     today = date.today()
 
+    pending: list[str] = []
     new_history, result = run_inbox_poll(
         history=history,
         client=client,
@@ -65,6 +77,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover
         today=today,
         label_name=label,
         control_address=control_address,
+        pending=pending,
     )
     logger.info("inbox_poll %s", format_result(result))
 
@@ -75,6 +88,11 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover
     else:
         logger.info("no action updates; pulse_history.json unchanged")
 
+    if args.defer:
+        args.defer.write_text(json.dumps(pending), encoding="utf-8")
+    else:
+        for mid in pending:
+            client.mark_processed(mid)
     return 0
 
 

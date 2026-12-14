@@ -78,6 +78,16 @@ def merge_entry(ours: Entry, theirs: Entry) -> Entry:
     for field, value in primary.items():
         if _is_populated(value):
             merged[field] = value
+    # A stale checkout may carry acknowledgments absent from the winning
+    # action. Keep both sets so a retry cannot replay an older reply.
+    receipts = {
+        key
+        for side in (ours, theirs)
+        for key in side.get("receipt_hashes", "").split(",")
+        if key
+    }
+    if receipts:
+        merged["receipt_hashes"] = ",".join(sorted(receipts))
     return merged
 
 
