@@ -2,24 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "customer_id": "176704000328300007",
-      "rep_id": "henry",
-      "pulse_id": "2026-09-14-henry",
-      "date": "2026-09-14",
-      "action": "sent",
-      "action_at": "2026-09-14",
-      "draft_text": "Hey Scott! Hope your system is still working well. Let me know if you need anything from us at Livewire."
-    },
-    {
-      "customer_id": "176704000200294013",
-      "rep_id": "marshall",
-      "pulse_id": "2026-09-14-marshall",
-      "date": "2026-09-14",
-      "action": "sent",
-      "action_at": "2026-09-14",
-      "draft_text": "Hey Jim, hope the system's treating you well since your last install. Happy to help if you ever need anything \u2014 let me know!"
-    },
-    {
       "customer_id": "176704000146786197",
       "rep_id": "henry",
       "pulse_id": "2026-09-15-henry",
@@ -1366,6 +1348,27 @@
       "pulse_id": "2026-12-12-zack",
       "date": "2026-12-12",
       "draft_text": "Hey William! Wanted to check in and make sure your system is still running smooth since your last purchase with us. Let me know if you need anything!"
+    },
+    {
+      "customer_id": "176704000183771062",
+      "rep_id": "henry",
+      "pulse_id": "2026-12-14-henry",
+      "date": "2026-12-14",
+      "draft_text": "Hey Michael!\n\nHope your system's still running well after your last visit. Let me know if you need anything from us at Livewire."
+    },
+    {
+      "customer_id": "176704000022674045",
+      "rep_id": "marshall",
+      "pulse_id": "2026-12-14-marshall",
+      "date": "2026-12-14",
+      "draft_text": "Hey George, just wanted to check in on the system \u2014 hope everything's still running smooth since your last visit with us. Happy to help if anything ever comes up, let me know!"
+    },
+    {
+      "customer_id": "176704000246087409",
+      "rep_id": "zack",
+      "pulse_id": "2026-12-14-zack",
+      "date": "2026-12-14",
+      "draft_text": "Hey Scott! Wanted to check in and make sure your system is still running smooth since your last purchase with us. Let me know if you need anything!"
     }
   ]
 }
