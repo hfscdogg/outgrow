@@ -1336,6 +1336,8 @@
       "rep_id": "henry",
       "pulse_id": "2026-12-14-henry",
       "date": "2026-12-14",
+      "action": "sent",
+      "action_at": "2026-12-14",
       "draft_text": "Hey Michael!\n\nHope your system's still running well after your last visit. Let me know if you need anything from us at Livewire."
     },
     {
@@ -1357,6 +1359,8 @@
       "rep_id": "henry",
       "pulse_id": "2026-12-15-henry",
       "date": "2026-12-15",
+      "action": "sent",
+      "action_at": "2026-12-15",
       "draft_text": "Hey Justin!\n\nHope your system's still running well after your last visit. Let me know if you need anything from us at Livewire."
     },
     {
