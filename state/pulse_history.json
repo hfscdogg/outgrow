@@ -2,22 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "customer_id": "176704000018295511",
-      "rep_id": "henry",
-      "pulse_id": "2026-09-16-henry",
-      "date": "2026-09-16",
-      "action": "sent",
-      "action_at": "2026-09-16",
-      "draft_text": "Hey Dr. Dhillon! Hope your system is still working well. Let me know if you need anything from us at Livewire."
-    },
-    {
-      "customer_id": "176704000231416017",
-      "rep_id": "marshall",
-      "pulse_id": "2026-09-16-marshall",
-      "date": "2026-09-16",
-      "draft_text": "Hey Junior, your system still treating you well since the April install? Happy to help if anything's come up \u2014 let me know"
-    },
-    {
       "customer_id": "176704000300602018",
       "rep_id": "henry",
       "pulse_id": "2026-09-17-henry",
@@ -1376,6 +1360,27 @@
       "pulse_id": "2026-12-15-zack",
       "date": "2026-12-15",
       "draft_text": "Hey Leah! This is Zack with Livewire. Wanted to check in and make sure your system is still running smooth since your last purchase with us. Let me know if you need anything!"
+    },
+    {
+      "customer_id": "176704000018295511",
+      "rep_id": "henry",
+      "pulse_id": "2026-12-16-henry",
+      "date": "2026-12-16",
+      "draft_text": "Hey Dr. Dhillon!\n\nHope your system is still treating you well after your last visit. Let me know if you need anything from us at Livewire."
+    },
+    {
+      "customer_id": "176704000197444127",
+      "rep_id": "marshall",
+      "pulse_id": "2026-12-16-marshall",
+      "date": "2026-12-16",
+      "draft_text": "Hey Charlie, hope the system's still treating you well since we wrapped up last fall. Happy to answer any questions or take a look if anything's come up. Let me know!"
+    },
+    {
+      "customer_id": "176704000242245011",
+      "rep_id": "zack",
+      "pulse_id": "2026-12-16-zack",
+      "date": "2026-12-16",
+      "draft_text": "Hey James! Wanted to check in and make sure your system is still running smooth since your last purchase with us. Let me know if you need anything!"
     }
   ]
 }
