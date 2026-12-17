@@ -2,22 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "customer_id": "176704000300602018",
-      "rep_id": "henry",
-      "pulse_id": "2026-09-17-henry",
-      "date": "2026-09-17",
-      "action": "sent",
-      "action_at": "2026-09-17",
-      "draft_text": "Hey Keith! Hope your system's still running well since your last install. Let me know if you need anything from us at Livewire."
-    },
-    {
-      "customer_id": "176704000193884045",
-      "rep_id": "marshall",
-      "pulse_id": "2026-09-17-marshall",
-      "date": "2026-09-17",
-      "draft_text": "Hey Jeremy, your system's been running about 2 years now \u2014 just wanted to check in and see how everything's holding up. Let me know if you need anything!"
-    },
-    {
       "customer_id": "176704000291064110",
       "rep_id": "henry",
       "pulse_id": "2026-09-18-henry",
@@ -1384,6 +1368,27 @@
       "pulse_id": "2026-12-16-zack",
       "date": "2026-12-16",
       "draft_text": "Hey James! Wanted to check in and make sure your system is still running smooth since your last purchase with us. Let me know if you need anything!"
+    },
+    {
+      "customer_id": "176704000337725021",
+      "rep_id": "henry",
+      "pulse_id": "2026-12-17-henry",
+      "date": "2026-12-17",
+      "draft_text": "Hey Keith!\n\nHope your system's still running well after your last visit. Let me know if you need anything from us at Livewire."
+    },
+    {
+      "customer_id": "176704000231416017",
+      "rep_id": "marshall",
+      "pulse_id": "2026-12-17-marshall",
+      "date": "2026-12-17",
+      "draft_text": "Hey Junior, hope the system's been treating you well since your last install. Happy to help if anything ever comes up \u2014 let me know!"
+    },
+    {
+      "customer_id": "176704000169846006",
+      "rep_id": "zack",
+      "pulse_id": "2026-12-17-zack",
+      "date": "2026-12-17",
+      "draft_text": "Hey Patte! Wanted to check in and make sure your system is still running smooth since we last talked. Let me know if you need anything!"
     }
   ]
 }
