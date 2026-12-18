@@ -1367,6 +1367,8 @@
       "rep_id": "zack",
       "pulse_id": "2026-12-16-zack",
       "date": "2026-12-16",
+      "action": "skipped",
+      "action_at": "2026-12-17",
       "draft_text": "Hey James! Wanted to check in and make sure your system is still running smooth since your last purchase with us. Let me know if you need anything!"
     },
     {
@@ -1374,6 +1376,8 @@
       "rep_id": "henry",
       "pulse_id": "2026-12-17-henry",
       "date": "2026-12-17",
+      "action": "sent",
+      "action_at": "2026-12-17",
       "draft_text": "Hey Keith!\n\nHope your system's still running well after your last visit. Let me know if you need anything from us at Livewire."
     },
     {
@@ -1388,6 +1392,8 @@
       "rep_id": "zack",
       "pulse_id": "2026-12-17-zack",
       "date": "2026-12-17",
+      "action": "skipped",
+      "action_at": "2026-12-17",
       "draft_text": "Hey Patte! Wanted to check in and make sure your system is still running smooth since we last talked. Let me know if you need anything!"
     }
   ]
