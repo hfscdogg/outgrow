@@ -2,22 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "customer_id": "176704000003383667",
-      "rep_id": "henry",
-      "pulse_id": "2026-09-22-henry",
-      "date": "2026-09-22",
-      "action": "sent",
-      "action_at": "2026-09-22",
-      "draft_text": "Hey Missy! Hope your system is still working well since your last visit. Let me know if you need anything from us at Livewire."
-    },
-    {
-      "customer_id": "176704000164681015",
-      "rep_id": "marshall",
-      "pulse_id": "2026-09-22-marshall",
-      "date": "2026-09-22",
-      "draft_text": "Hey Matthew, it's been a minute since your last install \u2014 hope the system's still treating you well. Happy to help if anything comes up, let me know!"
-    },
-    {
       "customer_id": "176704000003385379",
       "rep_id": "henry",
       "pulse_id": "2026-09-23-henry",
@@ -1400,6 +1384,27 @@
       "pulse_id": "2026-12-21-zack",
       "date": "2026-12-21",
       "draft_text": "Hey Jennifer! Wanted to check in and make sure your system is still running smooth since your last purchase with us. Let me know if you need anything!"
+    },
+    {
+      "customer_id": "176704000308938001",
+      "rep_id": "henry",
+      "pulse_id": "2026-12-22-henry",
+      "date": "2026-12-22",
+      "draft_text": "Hey Maxwell!\n\nHope your system's still running well after your last visit. Let me know if you need anything from us at Livewire."
+    },
+    {
+      "customer_id": "176704000003383667",
+      "rep_id": "marshall",
+      "pulse_id": "2026-12-22-marshall",
+      "date": "2026-12-22",
+      "draft_text": "Hey Missy, hope the system's holding up well since your last install. Happy to help if anything comes up \u2014 let me know!"
+    },
+    {
+      "customer_id": "176704000225201008",
+      "rep_id": "zack",
+      "pulse_id": "2026-12-22-zack",
+      "date": "2026-12-22",
+      "draft_text": "Hey Robert! Wanted to check in and make sure your system is still running smooth since we last talked. Let me know if you need anything!"
     }
   ]
 }
