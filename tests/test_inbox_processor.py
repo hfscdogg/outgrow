@@ -32,6 +32,7 @@ from pulse.links import (
     build_sent_bcc_address,
     sign_action,
 )
+from scripts.merge_pulse_history import merge_entry
 
 SECRET = b"\x42" * 32
 TODAY = date(2026, 5, 22)
@@ -484,3 +485,34 @@ def test_format_result_renders_grep_able_line() -> None:
 
 def test_format_result_says_none_when_no_rejections() -> None:
     assert "rejected=none" in format_result(InboxPollResult(fetched=2, applied=2, rejected={}))
+
+
+def test_deferred_ack_replays_only_until_history_is_durable() -> None:
+    pulse = "2026-05-22-henry"
+    client = _client_with([_msg("m1", action=ACTION_SENT, pulse_id=pulse)])
+    original = [_entry(pulse)]
+    pending: list[str] = []
+    updated = original
+    for _ in range(2):  # First worker died before save.
+        pending.clear()
+        updated, result = run_inbox_poll(
+            history=original, client=client, secret=SECRET, today=TODAY, pending=pending
+        )
+        assert result.applied == 1
+        assert pending == ["m1"]
+        assert not client.processed
+    # A crash after pushing history but before labeling must not apply twice.
+    saved = PulseEntry.from_json(updated[0].to_json())
+    pending.clear()
+    replay, result = run_inbox_poll(
+        history=[saved], client=client, secret=SECRET, today=TODAY, pending=pending
+    )
+    assert replay == [saved]
+    assert result.applied == 0
+    assert pending == ["m1"]
+
+
+def test_concurrent_updates_keep_both_receipts() -> None:
+
+    merged = merge_entry({"receipt_hashes": "a,b"}, {"receipt_hashes": "b,c"})
+    assert merged["receipt_hashes"] == "a,b,c"

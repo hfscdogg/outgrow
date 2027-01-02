@@ -77,10 +77,9 @@ jobs:
           # Needed by the BCC auto-log pass to reconstruct each pulse's
           # compose-button BCC address. Absent -> pass is skipped.
           OUTGROW_CONTROL_ADDRESS: ${{ vars.OUTGROW_CONTROL_ADDRESS }}
-        run: uv run python -m scripts.inbox_poll
+        run: uv run python -m scripts.inbox_poll --defer "$RUNNER_TEMP/inbox-acks.json"
 
       - name: Commit updated pulse history
-        if: always()
         run: |
           if [ -z "$(git status --porcelain state/pulse_history.json)" ]; then
             echo "no action updates; skipping commit"
@@ -120,3 +119,13 @@ jobs:
           done
           echo "::error::failed to push rep actions after 5 attempts"
           exit 1
+
+      # Only after a successful push (or unchanged history). A crash before
+      # labeling leaves the reply available for replay on the next poll.
+      - name: Acknowledge persisted replies
+        env:
+          OUTGROW_GMAIL_CLIENT_ID: ${{ secrets.OUTGROW_GMAIL_CLIENT_ID }}
+          OUTGROW_GMAIL_CLIENT_SECRET: ${{ secrets.OUTGROW_GMAIL_CLIENT_SECRET }}
+          OUTGROW_GMAIL_REFRESH_TOKEN: ${{ secrets.OUTGROW_GMAIL_REFRESH_TOKEN }}
+          OUTGROW_GMAIL_USER: ${{ secrets.OUTGROW_GMAIL_USER }}
+        run: uv run python -m scripts.inbox_poll --ack "$RUNNER_TEMP/inbox-acks.json"

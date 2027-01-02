@@ -12,9 +12,10 @@ needing to dig into JSON.
 
 from __future__ import annotations
 
+import hashlib
 import re
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, datetime, timedelta
 from email.utils import parsedate_to_datetime
 
@@ -111,12 +112,14 @@ def run_inbox_poll(
     today: date,
     label_name: str = "Outgrow",
     control_address: str | None = None,
+    pending: list[str] | None = None,
 ) -> tuple[list[PulseEntry], InboxPollResult]:
     """Fetch new action replies, apply them to ``history``, mark processed.
 
     Returns the updated history (callers persist via
     ``pipeline.suppressions.save_history``) and a tally of what happened.
-    Each Gmail message is *always* marked processed after handling —
+    With pending supplied, the caller labels messages only after persistence.
+    Otherwise messages are marked immediately after handling, including
     even bad-subject / bad-token / no-match ones — so a poisoned message
     doesn't loop forever. Logging is the audit trail.
 
@@ -130,6 +133,8 @@ def run_inbox_poll(
        Explicit replies win: they are applied every poll regardless of
        existing state, while this pass only fills gaps.
     """
+    acknowledge = client.mark_processed if pending is None else pending.append
+    receipts = {key for entry in history for key in entry.receipt_hashes}
     msg_ids = client.list_unprocessed_message_ids(label_name)
     history_by_pulse_id = {e.pulse_id: i for i, e in enumerate(history)}
     new_history: list[PulseEntry] = list(history)
@@ -137,6 +142,10 @@ def run_inbox_poll(
     applied = 0
 
     for mid in msg_ids:
+        key = hashlib.sha256(mid.encode()).hexdigest()
+        if key in receipts:
+            acknowledge(mid)
+            continue
         msg = client.get_message(mid)
         parsed = parse_message(
             subject=msg.subject,
@@ -146,7 +155,7 @@ def run_inbox_poll(
         )
         if isinstance(parsed, InvalidAction):
             rejected[parsed.reason] = rejected.get(parsed.reason, 0) + 1
-            client.mark_processed(mid)
+            acknowledge(mid)
             continue
         assert isinstance(parsed, ParsedAction)  # noqa: S101 -- exhaustive type guard
         idx = history_by_pulse_id.get(parsed.pulse_id)
@@ -156,7 +165,7 @@ def run_inbox_poll(
             # the pulse_history file was reset). Mark processed so we don't
             # keep retrying, but log it.
             rejected["no_match"] = rejected.get("no_match", 0) + 1
-            client.mark_processed(mid)
+            acknowledge(mid)
             continue
         new_history[idx] = new_history[idx].with_action(
             action=parsed.action,
@@ -164,8 +173,11 @@ def run_inbox_poll(
             edited_text=parsed.edited_text,
             skip_reason=parsed.skip_reason,
         )
+        entry = new_history[idx]
+        new_history[idx] = replace(entry, receipt_hashes=(*entry.receipt_hashes, key))
+        receipts.add(key)
         applied += 1
-        client.mark_processed(mid)
+        acknowledge(mid)
 
     auto_logged = 0
     if control_address:
@@ -188,7 +200,7 @@ def run_inbox_poll(
             )
             auto_logged += 1
             for hit in hits:
-                client.mark_processed(hit)
+                acknowledge(hit)
 
     return new_history, InboxPollResult(
         fetched=len(msg_ids), applied=applied, rejected=rejected, auto_logged=auto_logged
